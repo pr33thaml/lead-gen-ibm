@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lead Intelligence · IBM CIC Germany</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-main">
+      <p class="org-line">IBM Client Innovation Center · Germany</p>
+      <h1>Lead Intelligence Workspace</h1>
+      <p class="desc">Transparent scoring · marketer review · auditable shortlist</p>
+    </div>
+    <span class="env-tag">Prototype · seed data</span>
+  </header>
+
+  <section class="config-bar" aria-label="Run configuration">
+    <div class="field">
+      <label for="cluster">Initiative cluster</label>
+      <select id="cluster"></select>
+    </div>
+    <div class="field field-grow">
+      <label for="human-context">Campaign brief</label>
+      <input type="text" id="human-context" placeholder="Campaign brief (optional): region, segment, exclusions…" />
+    </div>
+    <div class="field">
+      <label for="scoring-preset">Scoring profile</label>
+      <select id="scoring-preset">
+        <option value="balanced">Balanced (25/25/25/25)</option>
+        <option value="market">Market & geo (40/15/30/15)</option>
+        <option value="ai">AI capability (15/40/35/10)</option>
+        <option value="events">Events & sponsorship (20/10/25/45)</option>
+      </select>
+    </div>
+    <button type="button" id="run-btn" class="btn-primary">Execute pipeline</button>
+  </section>
+
+  <div class="status-bar idle" id="status-bar">
+    <span id="status-text">No active run. Configure cluster and execute pipeline.</span>
+    <span class="status-meta" id="status-meta"></span>
+  </div>
+
+  <div class="workspace">
+    <section class="results-panel">
+      <div class="results-toolbar">
+        <h2>Candidate companies</h2>
+        <div class="toolbar-actions">
+          <a id="csv-link" class="btn-ghost" href="#" hidden>Export CSV</a>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" hidden>
+        <span class="filter-label">Show:</span>
+        <button type="button" class="filter-chip active" data-filter="all">All</button>
+        <button type="button" class="filter-chip" data-filter="pending">Unreviewed</button>
+        <button type="button" class="filter-chip" data-filter="approve">Approved</button>
+        <button type="button" class="filter-chip" data-filter="tier-ab">Tier A & B</button>
+        <button type="button" class="filter-chip" data-filter="reject">Rejected</button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="narrow">Tier</th>
+              <th>Company</th>
+              <th class="num">Score</th>
+              <th>Fit assessment</th>
+              <th class="narrow">Decision</th>
+            </tr>
+          </thead>
+          <tbody id="leads-body">
+            <tr class="empty-row"><td colspan="5">Execute pipeline to load candidates.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="detail-panel" id="detail-panel">
+        <p class="panel-hint" id="panel-hint">Select an account to view score detail</p>
+        <div id="detail-content" hidden>
+          <div class="detail-header">
+            <h3 id="detail-title">—</h3>
+            <span id="detail-tier" class="tier-badge">—</span>
+          </div>
+
+          <div class="score-hero">
+            <div class="score-ring" id="detail-score-num">—</div>
+            <div class="score-hero-text">
+              <p id="detail-summary">—</p>
+              <p class="score-meta-line" id="detail-meta"></p>
+            </div>
+          </div>
+
+          <p class="detail-label">Fit at a glance</p>
+          <div id="detail-glance" class="glance-bars"></div>
+
+          <ul id="detail-points" class="detail-points"></ul>
+
+          <details class="explain-box">
+            <summary>Scoring overview</summary>
+            <div class="explain-body">
+              <p>Overall fit (0–100) from four checks: market, AI, marketing, events.</p>
+              <p>Rank and tier are relative to the current pipeline run.</p>
+              <p>Full audit data: <em>Run manifest</em> at page bottom.</p>
+            </div>
+          </details>
+
+          <details class="explain-box">
+            <summary>Example calculation (this account)</summary>
+            <div class="explain-body">
+              <p class="calc-intro">Illustration of the model applied to the selected company:</p>
+              <div id="detail-calc-example" class="calc-example"></div>
+              <p class="calc-foot">Same method for all accounts; weights follow the selected scoring profile.</p>
+            </div>
+          </details>
+
+          <p class="detail-label">Suggested roles (no personal data)</p>
+          <p class="detail-roles" id="detail-roles"></p>
+        </div>
+      </section>
+
+      <section class="shortlist-panel">
+        <h3>Shortlist comparison</h3>
+        <div class="shortlist-block">
+          <p class="sl-label">System-recommended <span id="ai-sl-count">0</span></p>
+          <ul id="ai-shortlist" class="sl-list"></ul>
+          <button type="button" id="apply-ai-sl" class="btn-ghost" disabled>Import system list to marketer shortlist</button>
+        </div>
+        <div class="shortlist-block">
+          <p class="sl-label">Marketer shortlist <span id="my-sl-count">0</span></p>
+          <ul id="my-shortlist" class="sl-list sl-list-mine"></ul>
+          <button type="button" id="save-shortlist" class="btn-primary btn-small" disabled>Save for CRM</button>
+          <a id="crm-download" class="btn-ghost crm-dl" href="#" hidden>Download CRM file</a>
+        </div>
+        <p class="sl-note" id="sl-diff"></p>
+        <p class="toast" id="toast" hidden></p>
+      </section>
+    </aside>
+  </div>
+
+  <details class="audit-panel">
+    <summary>Run manifest (audit)</summary>
+    <pre id="trace-json">—</pre>
+  </details>
+
+  <footer class="app-footer">
+    Four-dimension fit score · marketer review · CRM export on save.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+id: manufacturing_industry_4
+name: Manufacturing & Industry 4.0
+description: Industrial and automotive brands investing in AI, IoT, and B2B event marketing.
+query: "Industry 4.0 manufacturing marketing Germany"
+geo: Germany
+keywords:
+  - manufacturing
+  - industry 4.0
+  - IoT
+  - automotive
+  - industrial AI
+target_count: 25
+shortlist_size: 12
+scoring_weights:
+  geo_fit: 0.25
+  ai_fit: 0.3
+  marketing_fit: 0.2
+  sponsorship_fit: 0.25

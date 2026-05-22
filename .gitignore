@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/runs/*/
+!data/runs/.gitkeep
+data/feedback/*.jsonl
+!data/feedback/.gitkeep
+data/exports/*.csv
+!data/exports/.gitkeep
+.DS_Store

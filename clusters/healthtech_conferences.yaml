@@ -1,0 +1,18 @@
+id: healthtech_conferences
+name: Healthtech & Med Congress
+description: Health tech and medtech firms active at conferences and professional events.
+query: "Healthtech conference marketing Germany"
+geo: Germany
+keywords:
+  - healthtech
+  - medtech
+  - digital health
+  - conference
+  - hospital
+target_count: 25
+shortlist_size: 12
+scoring_weights:
+  geo_fit: 0.25
+  ai_fit: 0.2
+  marketing_fit: 0.25
+  sponsorship_fit: 0.3

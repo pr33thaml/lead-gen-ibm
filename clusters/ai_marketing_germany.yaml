@@ -1,0 +1,18 @@
+id: ai_marketing_germany
+name: AI Marketing Germany
+description: Enterprise and SaaS brands combining AI capabilities with marketing, CRM, and sponsorship in Germany.
+query: "AI Marketing Germany"
+geo: Germany
+keywords:
+  - artificial intelligence
+  - marketing automation
+  - CRM
+  - sponsorship
+  - enterprise software
+target_count: 30
+shortlist_size: 15
+scoring_weights:
+  geo_fit: 0.25
+  ai_fit: 0.25
+  marketing_fit: 0.25
+  sponsorship_fit: 0.25

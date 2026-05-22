@@ -1,0 +1,18 @@
+id: fintech_growth_dach
+name: Fintech Growth DACH
+description: Banks, fintechs, and payment brands running growth marketing and AI personalization in DACH.
+query: "Fintech growth marketing DACH"
+geo: DACH
+keywords:
+  - fintech
+  - banking
+  - payments
+  - growth marketing
+  - personalization
+target_count: 25
+shortlist_size: 12
+scoring_weights:
+  geo_fit: 0.2
+  ai_fit: 0.35
+  marketing_fit: 0.35
+  sponsorship_fit: 0.1

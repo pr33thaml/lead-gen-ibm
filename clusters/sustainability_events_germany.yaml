@@ -1,0 +1,19 @@
+id: sustainability_events_germany
+name: Sustainability & Green Events
+description: Companies sponsoring or marketing around sustainability, ESG, and green tech events in Germany.
+query: "Sustainability events sponsorship Germany"
+geo: Germany
+keywords:
+  - sustainability
+  - ESG
+  - green energy
+  - carbon
+  - events
+  - sponsorship
+target_count: 25
+shortlist_size: 12
+scoring_weights:
+  geo_fit: 0.3
+  ai_fit: 0.1
+  marketing_fit: 0.3
+  sponsorship_fit: 0.3
